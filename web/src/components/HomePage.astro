@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { useTranslations, dateLocale, localizedPath, type Lang } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const releasesUrl = 'https://github.com/mod1criteria/criteria-site/releases/latest'
+
+// The download button is hydrated at runtime, so its copy has to travel to the
+// browser. A data attribute keeps the script bundled and type-checked.
+const clientStrings = {
+  dateLocale: dateLocale[lang],
+  noAsset: t('download.noAsset'),
+  fallback: t('download.fallback'),
+  versionLabel: t('download.version'),
+}
+---
+
+<Layout
+  lang={lang}
+  page="index"
+  title={t('meta.home.title')}
+  description={t('meta.home.description')}
+>
+  <section class="hero" data-i18n={JSON.stringify(clientStrings)}>
+    <div class="wrap">
+      <h1>criteria</h1>
+      <p>{t('hero.tagline')}</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" id="download" href={releasesUrl} rel="noopener">
+          <span id="download-label">{t('hero.download')}</span>
+        </a>
+        <a class="btn btn-ghost" href={localizedPath(lang, 'releases')}>{t('hero.allReleases')}</a>
+      </div>
+
+      <p class="release-meta" id="release-meta"></p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="features">
+      <article class="card">
+        <h3>{t('card.install.title')}</h3>
+        <p>{t('card.install.body')}</p>
+      </article>
+      <article class="card">
+        <h3>{t('card.latest.title')}</h3>
+        <p>{t('card.latest.body')}</p>
+      </article>
+      <article class="card">
+        <h3>{t('card.changelog.title')}</h3>
+        <p>{t('card.changelog.body')}</p>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const INSTALLER = /\.(exe|msi)$/i
+
+  type ClientStrings = {
+    dateLocale: string
+    noAsset: string
+    fallback: string
+    versionLabel: string
+  }
+
+  function formatBytes(bytes: number): string {
+    if (!bytes) return ''
+    const mb = bytes / 1024 / 1024
+    return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`
+  }
+
+  async function hydrateDownload() {
+    const hero = document.querySelector<HTMLElement>('.hero[data-i18n]')
+    const link = document.getElementById('download') as HTMLAnchorElement | null
+    const label = document.getElementById('download-label')
+    const meta = document.getElementById('release-meta')
+    if (!hero?.dataset.i18n || !link || !label || !meta) return
+
+    const strings = JSON.parse(hero.dataset.i18n) as ClientStrings
+
+    try {
+      const res = await fetch('/api/releases/latest')
+      if (!res.ok) throw new Error(String(res.status))
+      const release = await res.json()
+
+      const asset =
+        release.assets?.find((a: { name: string }) => INSTALLER.test(a.name)) ?? release.assets?.[0]
+
+      // No binary attached yet — leave the GitHub fallback link in place.
+      if (!asset) {
+        meta.textContent = `${release.version} · ${strings.noAsset}`
+        return
+      }
+
+      link.href = asset.url
+      label.textContent = strings.versionLabel.replace('{version}', release.version)
+
+      const date = new Date(release.publishedAt).toLocaleDateString(strings.dateLocale)
+      meta.textContent = [asset.name, formatBytes(asset.size), date].filter(Boolean).join(' · ')
+
+      link.addEventListener('click', () => {
+        // Fire-and-forget: analytics must never block or delay the download.
+        navigator.sendBeacon?.(
+          '/api/downloads',
+          new Blob([JSON.stringify({ version: release.version, asset: asset.name })], {
+            type: 'application/json',
+          }),
+        )
+      })
+    } catch {
+      meta.textContent = strings.fallback
+    }
+  }
+
+  hydrateDownload()
+</script>

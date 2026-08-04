@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { useTranslations, dateLocale, type Lang } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+
+const clientStrings = {
+  dateLocale: dateLocale[lang],
+  empty: t('state.empty'),
+  error: t('state.error'),
+  errorLink: t('state.errorLink'),
+  prerelease: t('tag.prerelease'),
+}
+---
+
+<Layout
+  lang={lang}
+  page="releases"
+  title={t('meta.releases.title')}
+  description={t('meta.releases.description')}
+>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{t('releases.title')}</h1>
+      <p>{t('releases.subtitle')}</p>
+    </div>
+
+    <div id="releases" data-i18n={JSON.stringify(clientStrings)}>
+      <p class="state">{t('state.loading')}</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  type Asset = { name: string; size: number; url: string; downloads: number }
+  type Release = {
+    version: string
+    title: string
+    notes: string
+    url: string
+    publishedAt: string
+    prerelease: boolean
+    assets: Asset[]
+  }
+  type ClientStrings = {
+    dateLocale: string
+    empty: string
+    error: string
+    errorLink: string
+    prerelease: string
+  }
+
+  const GITHUB_RELEASES = 'https://github.com/mod1criteria/criteria-site/releases'
+
+  function formatBytes(bytes: number): string {
+    if (!bytes) return ''
+    const mb = bytes / 1024 / 1024
+    return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`
+  }
+
+  function render(container: HTMLElement, releases: Release[], strings: ClientStrings) {
+    if (releases.length === 0) {
+      const empty = document.createElement('p')
+      empty.className = 'state'
+      empty.textContent = strings.empty
+      container.replaceChildren(empty)
+      return
+    }
+
+    container.replaceChildren(
+      ...releases.map((release) => {
+        const section = document.createElement('section')
+        section.className = 'release'
+
+        const head = document.createElement('div')
+        head.className = 'release-title'
+
+        const title = document.createElement('h2')
+        title.textContent = release.title
+        head.append(title)
+
+        const date = document.createElement('span')
+        date.className = 'tag'
+        date.textContent = new Date(release.publishedAt).toLocaleDateString(strings.dateLocale)
+        head.append(date)
+
+        if (release.prerelease) {
+          const pre = document.createElement('span')
+          pre.className = 'tag'
+          pre.textContent = strings.prerelease
+          head.append(pre)
+        }
+
+        section.append(head)
+
+        if (release.notes) {
+          const notes = document.createElement('p')
+          notes.className = 'notes'
+          notes.textContent = release.notes
+          section.append(notes)
+        }
+
+        if (release.assets.length > 0) {
+          const list = document.createElement('ul')
+          list.className = 'assets'
+          for (const asset of release.assets) {
+            const item = document.createElement('li')
+
+            const link = document.createElement('a')
+            link.href = asset.url
+            link.textContent = asset.name
+            link.rel = 'noopener'
+
+            const size = document.createElement('span')
+            size.textContent = formatBytes(asset.size)
+
+            item.append(link, size)
+            list.append(item)
+          }
+          section.append(list)
+        }
+
+        return section
+      }),
+    )
+  }
+
+  async function load() {
+    const container = document.getElementById('releases')
+    if (!container?.dataset.i18n) return
+    const strings = JSON.parse(container.dataset.i18n) as ClientStrings
+
+    try {
+      const res = await fetch('/api/releases')
+      if (!res.ok) throw new Error(String(res.status))
+      render(container, await res.json(), strings)
+    } catch {
+      const failed = document.createElement('p')
+      failed.className = 'state'
+      failed.append(`${strings.error} `)
+
+      const link = document.createElement('a')
+      link.href = GITHUB_RELEASES
+      link.rel = 'noopener'
+      link.textContent = strings.errorLink
+      failed.append(link)
+
+      container.replaceChildren(failed)
+    }
+  }
+
+  load()
+</script>

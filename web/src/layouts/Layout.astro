@@ -1,16 +1,28 @@
 ---
 import '../styles/global.css'
+import {
+  languages,
+  defaultLang,
+  localizedPath,
+  useTranslations,
+  type Lang,
+  type PageKey,
+} from '../i18n/ui'
 
 interface Props {
+  lang: Lang
+  page: PageKey
   title: string
-  description?: string
+  description: string
 }
 
-const { title, description = 'criteria 프로그램 다운로드 및 릴리스 정보' } = Astro.props
+const { lang, page, title, description } = Astro.props
+const t = useTranslations(lang)
+const locales = Object.keys(languages) as Lang[]
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,16 +30,43 @@ const { title, description = 'criteria 프로그램 다운로드 및 릴리스 �
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(localizedPath(lang, page), Astro.site)} />
+    {
+      locales.map((l) => (
+        <link rel="alternate" hreflang={l} href={new URL(localizedPath(l, page), Astro.site)} />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(localizedPath(defaultLang, page), Astro.site)}
+    />
     <title>{title}</title>
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">criteria</a>
+        <a class="brand" href={localizedPath(lang, 'index')}>criteria</a>
         <nav class="nav">
-          <a href="/releases">릴리스</a>
+          <a href={localizedPath(lang, 'releases')}>{t('nav.releases')}</a>
           <a href="https://github.com/mod1criteria/criteria-site" rel="noopener">GitHub</a>
+          <span class="lang-switch" aria-label={t('lang.label')}>
+            {
+              locales.map((l) =>
+                l === lang ? (
+                  <span class="lang-current" aria-current="true">
+                    {languages[l]}
+                  </span>
+                ) : (
+                  <a href={localizedPath(l, page)} hreflang={l}>
+                    {languages[l]}
+                  </a>
+                ),
+              )
+            }
+          </span>
         </nav>
       </div>
     </header>

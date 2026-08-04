@@ -123,6 +123,28 @@ POST /api/downloads           다운로드 집계 (버튼 클릭 시 sendBeacon)
 GET  /api/downloads/stats     총계 + 버전별 집계
 ```
 
+## 다국어
+
+한국어(기본), 영어, 일본어, 중국어(간체)를 지원한다.
+
+| 언어 | 경로 |
+| --- | --- |
+| 한국어 | `/`, `/releases` |
+| English | `/en`, `/en/releases` |
+| 日本語 | `/ja`, `/ja/releases` |
+| 简体中文 | `/zh`, `/zh/releases` |
+
+문구는 전부 [web/src/i18n/ui.ts](web/src/i18n/ui.ts) 한 파일에 모여 있다. 키를 추가하면
+네 언어 모두에 넣어야 하고, 빠뜨리면 기본 언어(한국어) 문구로 대체된다.
+
+페이지 본문은 `web/src/components/` 의 `HomePage.astro` · `ReleasesPage.astro` 에 한 번만
+작성되고, `web/src/pages/` 의 라우트 파일들이 언어만 바꿔 이를 렌더링한다. 언어를 추가하려면
+`ui.ts` 의 `languages` 에 코드를 넣고 번역을 채운 뒤 `astro.config.mjs` 의 `i18n.locales` 에
+같은 코드를 추가하면 된다. 라우트 파일은 건드릴 필요가 없다.
+
+브라우저에서 실행되는 다운로드 버튼과 릴리스 목록도 번역된다. 해당 문구는 `data-i18n`
+속성으로 전달되므로 스크립트는 번들된 상태를 유지한다.
+
 ## 로컬 개발
 
 ```powershell

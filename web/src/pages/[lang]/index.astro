@@ -1,0 +1,15 @@
+---
+import HomePage from '../../components/HomePage.astro'
+import { languages, defaultLang, type Lang } from '../../i18n/ui'
+
+// The default locale is served from `/`, so only the prefixed ones are built here.
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[])
+    .filter((lang) => lang !== defaultLang)
+    .map((lang) => ({ params: { lang } }))
+}
+
+const lang = Astro.params.lang as Lang
+---
+
+<HomePage lang={lang} />
