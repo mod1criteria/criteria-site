@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# PowerShell 5.1 works best with CRLF endings.
+*.ps1 text eol=crlf
+
+# Keep binaries untouched.
+*.ico binary
+*.png binary
+*.jpg binary
+*.woff2 binary
