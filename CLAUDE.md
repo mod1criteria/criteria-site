@@ -10,8 +10,9 @@
 
 - [x] 레포 스캐폴딩 (Astro + Hono + 워크플로 + infra 스크립트)
 - [x] 로컬 검증 — Astro 빌드, `tsc` 빌드, `GET /api/health` 200 확인
-- [ ] `gcloud` / `gh` CLI 설치
-- [ ] GCP 프로젝트 `criteria-site-prod` 생성 + **결제 계정 연결**
+- [x] `gcloud` / `gh` CLI 설치 (둘 다 사용자 PATH에 등록됨)
+- [ ] `gcloud auth login` / `gh auth login` — 대화형이라 사람이 직접 실행
+- [ ] GCP 프로젝트 `criteria-site-prod` 생성 (결제 계정은 연결 완료)
 - [ ] Firebase 콘솔에서 해당 GCP 프로젝트 등록 (Hosting 사용 조건)
 - [ ] `.\infra\setup.ps1` 실행
 - [ ] GitHub 레포 `mod1criteria/criteria-site` 생성 + Secrets 2개 등록
@@ -82,6 +83,15 @@ gh auth login
 - **Node 24 이상.** `api/` 는 `engines.node >= 24`, Dockerfile도 `node:24-alpine` 이다.
 - **`infra/setup.ps1` 은 UTF-8 BOM으로 저장한다.** 한글 주석이 있어 BOM이 없으면
   Windows PowerShell 5.1에서 깨진다. 편집 후 인코딩을 확인할 것.
+- **새 PC는 실행 정책이 `Restricted` 라 `.ps1` 이 전부 막힌다.** `setup.ps1` 도,
+  `gcloud` 도(런처가 `gcloud.ps1` 이라) 실행되지 않는다. 한 번만 풀면 된다.
+
+  ```powershell
+  Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+  ```
+
+  정책을 바꾸지 않겠다면 `gcloud.cmd` 를 쓰고, 스크립트는
+  `powershell -ExecutionPolicy Bypass -File .\infra\setup.ps1` 로 실행한다.
 - **워크플로에 경로 필터가 걸려 있다.** `web/**` 만 고치면 API는 재배포되지 않는다.
   워크플로 파일 자체를 고쳤을 때도 해당 워크플로가 돈다.
 - **설치 파일은 이 레포에서 릴리스되지 않는다.** `RELEASES_REPO` 가 가리키는 제품
