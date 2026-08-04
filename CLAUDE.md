@@ -11,16 +11,28 @@
 - [x] 레포 스캐폴딩 (Astro + Hono + 워크플로 + infra 스크립트)
 - [x] 로컬 검증 — Astro 빌드, `tsc` 빌드, `GET /api/health` 200 확인
 - [x] `gcloud` / `gh` CLI 설치 (둘 다 사용자 PATH에 등록됨)
-- [ ] `gcloud auth login` / `gh auth login` — 대화형이라 사람이 직접 실행
-- [ ] GCP 프로젝트 `criteria-site-prod` 생성 (결제 계정은 연결 완료)
-- [ ] Firebase 콘솔에서 해당 GCP 프로젝트 등록 (Hosting 사용 조건)
-- [ ] `.\infra\setup.ps1` 실행
+- [x] `gcloud auth login` / `gh auth login` — 계정 `mod1criteria`
+- [x] GCP 프로젝트 `criteria-site-prod` 생성 + 결제 연결 (`billingEnabled: true`)
+- [x] `.\infra\setup.ps1` 실행 — API·Artifact Registry·Firestore·SA 2개·WIF 생성 완료
+- [ ] **Firebase 콘솔에서 프로젝트 등록** — 약관 동의가 필요해 사람이 직접 해야 함
 - [ ] GitHub 레포 `mod1criteria/criteria-site` 생성 + Secrets 2개 등록
 - [ ] 첫 push → Actions 배포 성공 확인
 - [ ] `.\infra\setup.ps1 -AllowPublicInvoke` (API 최초 배포 이후)
 - [ ] `RELEASES_REPO` 를 실제 제품 레포로 변경
 - [ ] 제품 레포에 `release.yml` 추가 (태그 → 인스톨러 빌드 → Release 발행)
 - [ ] 커스텀 도메인 연결
+
+## 생성된 리소스 값
+
+비밀값이 아니므로 여기 적어둔다. 다른 PC에서 `setup.ps1` 을 다시 돌릴 필요 없이 그대로 쓴다.
+
+| 항목 | 값 |
+| --- | --- |
+| 프로젝트 번호 | `413264283439` |
+| 결제 계정 | `017814-6A2958-E9C866` |
+| `GCP_WIF_PROVIDER` | `projects/413264283439/locations/global/workloadIdentityPools/github/providers/github-oidc` |
+| `GCP_DEPLOY_SA` | `gh-deployer@criteria-site-prod.iam.gserviceaccount.com` |
+| Cloud Run 런타임 SA | `criteria-api-run@criteria-site-prod.iam.gserviceaccount.com` |
 
 ## 아직 검증되지 않은 것
 
