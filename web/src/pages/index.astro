@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const releasesUrl = 'https://github.com/mod1criteria/criteria-site/releases/latest'
+---
+
+<Layout title="criteria — 다운로드">
+  <section class="hero">
+    <div class="wrap">
+      <h1>criteria</h1>
+      <p>필요한 것만 담은 가벼운 데스크톱 도구. Windows에서 바로 설치해 사용하세요.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" id="download" href={releasesUrl} rel="noopener">
+          <span id="download-label">최신 버전 다운로드</span>
+        </a>
+        <a class="btn btn-ghost" href="/releases">모든 릴리스</a>
+      </div>
+
+      <p class="release-meta" id="release-meta"></p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="features">
+      <article class="card">
+        <h3>간편한 설치</h3>
+        <p>내려받아 실행하면 끝입니다. 별도 런타임을 따로 설치할 필요가 없습니다.</p>
+      </article>
+      <article class="card">
+        <h3>항상 최신 빌드</h3>
+        <p>새 버전이 올라오면 이 페이지의 다운로드 버튼이 자동으로 최신 릴리스를 가리킵니다.</p>
+      </article>
+      <article class="card">
+        <h3>변경 이력 공개</h3>
+        <p>모든 릴리스의 변경 내용을 릴리스 페이지에서 그대로 확인할 수 있습니다.</p>
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const INSTALLER = /\.(exe|msi)$/i
+
+  function formatBytes(bytes: number): string {
+    if (!bytes) return ''
+    const mb = bytes / 1024 / 1024
+    return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`
+  }
+
+  async function hydrateDownload() {
+    const link = document.getElementById('download') as HTMLAnchorElement | null
+    const label = document.getElementById('download-label')
+    const meta = document.getElementById('release-meta')
+    if (!link || !label || !meta) return
+
+    try {
+      const res = await fetch('/api/releases/latest')
+      if (!res.ok) throw new Error(String(res.status))
+      const release = await res.json()
+
+      const asset =
+        release.assets?.find((a: { name: string }) => INSTALLER.test(a.name)) ?? release.assets?.[0]
+
+      // No binary attached yet — leave the GitHub fallback link in place.
+      if (!asset) {
+        meta.textContent = `${release.version} · 아직 등록된 설치 파일이 없습니다`
+        return
+      }
+
+      link.href = asset.url
+      label.textContent = `${release.version} 다운로드`
+
+      const date = new Date(release.publishedAt).toLocaleDateString('ko-KR')
+      meta.textContent = [asset.name, formatBytes(asset.size), date].filter(Boolean).join(' · ')
+
+      link.addEventListener('click', () => {
+        // Fire-and-forget: analytics must never block or delay the download.
+        navigator.sendBeacon?.(
+          '/api/downloads',
+          new Blob([JSON.stringify({ version: release.version, asset: asset.name })], {
+            type: 'application/json',
+          }),
+        )
+      })
+    } catch {
+      meta.textContent = 'GitHub 릴리스 페이지에서 받으실 수 있습니다.'
+    }
+  }
+
+  hydrateDownload()
+</script>

@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+.output/
+
+# env
+.env
+.env.*
+!.env.example
+
+# firebase
+.firebase/
+firebase-debug.log
+*-debug.log
+
+# misc
+*.log
+.DS_Store
+Thumbs.db
