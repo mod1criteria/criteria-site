@@ -14,11 +14,11 @@
 - [x] `gcloud auth login` / `gh auth login` — 계정 `mod1criteria`
 - [x] GCP 프로젝트 `criteria-site-prod` 생성 + 결제 연결 (`billingEnabled: true`)
 - [x] `.\infra\setup.ps1` 실행 — API·Artifact Registry·Firestore·SA 2개·WIF 생성 완료
-- [ ] **Firebase 콘솔에서 프로젝트 등록** — 약관 동의가 필요해 사람이 직접 해야 함
-- [ ] GitHub 레포 `mod1criteria/criteria-site` 생성 + Secrets 2개 등록
-- [ ] 첫 push → Actions 배포 성공 확인
-- [ ] `.\infra\setup.ps1 -AllowPublicInvoke` (API 최초 배포 이후)
-- [ ] `RELEASES_REPO` 를 실제 제품 레포로 변경
+- [x] Firebase 콘솔에서 프로젝트 등록 (`state=ACTIVE`)
+- [x] GitHub 레포 `mod1criteria/criteria-site` 생성 + Secrets 2개 등록
+- [x] `.\infra\setup.ps1 -AllowPublicInvoke`
+- [x] **배포 성공** — 두 워크플로 모두 녹색, 사이트·API 실동작 확인
+- [ ] `RELEASES_REPO` 를 실제 제품 레포로 변경 ← **다음 할 일**
 - [ ] 제품 레포에 `release.yml` 추가 (태그 → 인스톨러 빌드 → Release 발행)
 - [ ] 커스텀 도메인 연결
 
@@ -34,15 +34,21 @@
 | `GCP_DEPLOY_SA` | `gh-deployer@criteria-site-prod.iam.gserviceaccount.com` |
 | Cloud Run 런타임 SA | `criteria-api-run@criteria-site-prod.iam.gserviceaccount.com` |
 
-## 아직 검증되지 않은 것
+## 실동작 확인된 것
 
-로컬에 도구가 없어 확인하지 못한 항목이다. 배포하다 막히면 여기부터 의심한다.
+2026-08-04 배포 후 실제 응답으로 확인한 내용이다.
 
-- **Docker 이미지 빌드** — Dockerfile은 작성만 된 상태다. 첫 `api.yml` 실행이 실질적인 첫 검증이다.
-- **`asia-northeast3` Hosting rewrite** — Firebase 문서의 지원 리전 목록이 자기모순이라
-  서울 지원 여부가 불확실하다. `firebase deploy` 가 리전 오류를 내면 `firebase.json` 과
-  `.github/workflows/api.yml` 의 리전을 `asia-northeast1`(도쿄)로 바꾼다. Hosting은 글로벌
-  CDN이라 체감 차이는 거의 없다.
+| 확인 대상 | 결과 |
+| --- | --- |
+| https://criteria-site-prod.web.app/ | 200, Astro 페이지 정상 |
+| `/releases` | 200 (`build.format: 'file'` + `cleanUrls` 조합 정상) |
+| `/api/health` (Hosting → Cloud Run rewrite) | 200 `{"ok":true,...}` |
+| `/api/downloads/stats` (Firestore 조회) | 200 `{"total":0,"versions":[]}` |
+| Cloud Run 직접 URL | `https://criteria-api-letqb67uzq-du.a.run.app` |
+
+**`asia-northeast3` Hosting rewrite는 정상 동작한다.** 문서의 지원 리전 목록이
+자기모순이라 도쿄로 옮겨야 할지 우려했으나, 서울 그대로 Hosting에서 Cloud Run까지
+도달하는 것을 확인했다. 리전을 옮길 이유가 없다.
 
 ## 설계 결정과 이유
 
@@ -106,5 +112,12 @@ gh auth login
   `powershell -ExecutionPolicy Bypass -File .\infra\setup.ps1` 로 실행한다.
 - **워크플로에 경로 필터가 걸려 있다.** `web/**` 만 고치면 API는 재배포되지 않는다.
   워크플로 파일 자체를 고쳤을 때도 해당 워크플로가 돈다.
+- **저장소 최초 push에서는 워크플로가 안 돈다.** 비교할 이전 커밋이 없어 GitHub이
+  경로 diff를 계산하지 못하고 `paths` 필터가 통과되지 않는다. 최초 1회만
+  `gh workflow run api.yml` / `web.yml` 로 수동 실행하면 되고, 이후 push부터는 정상이다.
+- **Cloud Run 최초 배포 직후 smoke test가 403으로 실패한다.** 서비스가 아직
+  `allUsers` 에게 공개되지 않은 상태라 정상적인 결과다. `setup.ps1 -AllowPublicInvoke`
+  를 한 번 돌린 뒤 워크플로를 재실행하면 녹색이 된다. IAM 바인딩은 서비스에 남으므로
+  이후 배포에서는 다시 할 필요가 없다.
 - **설치 파일은 이 레포에서 릴리스되지 않는다.** `RELEASES_REPO` 가 가리키는 제품
   레포에서 나온다. 현재는 임시로 이 레포를 가리키고 있다.
