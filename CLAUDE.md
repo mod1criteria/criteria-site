@@ -19,8 +19,9 @@
 - [x] `.\infra\setup.ps1 -AllowPublicInvoke`
 - [x] **배포 성공** — 두 워크플로 모두 녹색, 사이트·API 실동작 확인
 - [x] 다국어 지원 — 한국어(기본)·영어·일본어·중국어(간체)
-- [ ] 제품 레포 생성 + 인스톨러 릴리스 ← **다음 할 일**
-- [ ] `RELEASES_REPO` 를 실제 제품 레포로 변경
+- [x] 제품 레포 생성 — [Neuron](https://github.com/mod1criteria/Neuron) (private) + [Neuron-Release](https://github.com/mod1criteria/Neuron-Release) (public)
+- [x] `RELEASES_REPO` 를 `mod1criteria/Neuron-Release` 로 변경
+- [ ] Neuron 첫 릴리스 발행 후 다운로드 버튼 실동작 확인 ← **다음 할 일**
 - [ ] 제품 레포에 `release.yml` 추가 (태그 → 인스톨러 빌드 → Release 발행)
 - [ ] 커스텀 도메인 연결
 
@@ -51,6 +52,24 @@
 **`asia-northeast3` Hosting rewrite는 정상 동작한다.** 문서의 지원 리전 목록이
 자기모순이라 도쿄로 옮겨야 할지 우려했으나, 서울 그대로 Hosting에서 Cloud Run까지
 도달하는 것을 확인했다. 리전을 옮길 이유가 없다.
+
+## 레포 구성
+
+```
+mod1criteria/Neuron          (private)  제품 소스. 여기서 빌드
+        │ v* 태그 push → Actions
+        ▼
+mod1criteria/Neuron-Release  (public)   인스톨러만 Release로 발행
+        ▲
+        │ Releases API 조회 (Cloud Run이 5분 캐시로 프록시)
+mod1criteria/criteria-site   (public)   이 레포 — 홈페이지
+```
+
+이 사이트는 `Neuron-Release` 의 공개 Release 만 읽는다. 비공개 소스 레포에는
+접근하지 않으므로 토큰이 필요 없다.
+
+외부 주소는 [web/src/config.ts](./web/src/config.ts) 한 곳에 모여 있다. 제품이 늘거나
+레포가 바뀌면 여기만 고친다.
 
 ## 설계 결정과 이유
 

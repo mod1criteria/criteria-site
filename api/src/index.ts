@@ -5,10 +5,10 @@ import { Firestore, FieldValue } from '@google-cloud/firestore'
 const PORT = Number(process.env.PORT ?? 8080)
 
 /**
- * Repository that holds the published installers. This is the *product* repo,
- * not the website repo — point RELEASES_REPO at it via the Cloud Run env var.
+ * Public repository the installers are published to. The product source lives
+ * in a private repository; only its releases are mirrored here.
  */
-const RELEASES_REPO = process.env.RELEASES_REPO ?? 'mod1criteria/criteria-site'
+const RELEASES_REPO = process.env.RELEASES_REPO ?? 'mod1criteria/Neuron-Release'
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN
 const CACHE_TTL_MS = 5 * 60 * 1000
 

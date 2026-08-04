@@ -21,8 +21,9 @@ env:
   REGION: asia-northeast3
   AR_REPO: containers
   SERVICE: criteria-api
-  # Repository that publishes the installers. Change this to the product repo.
-  RELEASES_REPO: mod1criteria/criteria-site
+  # Public repository the installers are published to. The product source
+  # itself lives in a private repository and is not read from here.
+  RELEASES_REPO: mod1criteria/Neuron-Release
 
 jobs:
   deploy:

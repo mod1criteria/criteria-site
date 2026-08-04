@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { LATEST_RELEASE_URL, PRODUCT_NAME } from '../config'
 import { useTranslations, dateLocale, localizedPath, type Lang } from '../i18n/ui'
 
 interface Props {
@@ -8,8 +9,6 @@ interface Props {
 
 const { lang } = Astro.props
 const t = useTranslations(lang)
-
-const releasesUrl = 'https://github.com/mod1criteria/criteria-site/releases/latest'
 
 // The download button is hydrated at runtime, so its copy has to travel to the
 // browser. A data attribute keeps the script bundled and type-checked.
@@ -29,11 +28,11 @@ const clientStrings = {
 >
   <section class="hero" data-i18n={JSON.stringify(clientStrings)}>
     <div class="wrap">
-      <h1>criteria</h1>
+      <h1>{PRODUCT_NAME}</h1>
       <p>{t('hero.tagline')}</p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" id="download" href={releasesUrl} rel="noopener">
+        <a class="btn btn-primary" id="download" href={LATEST_RELEASE_URL} rel="noopener">
           <span id="download-label">{t('hero.download')}</span>
         </a>
         <a class="btn btn-ghost" href={localizedPath(lang, 'releases')}>{t('hero.allReleases')}</a>

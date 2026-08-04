@@ -55,7 +55,7 @@ const clientStrings = {
     prerelease: string
   }
 
-  const GITHUB_RELEASES = 'https://github.com/mod1criteria/criteria-site/releases'
+  import { RELEASES_URL } from '../config'
 
   function formatBytes(bytes: number): string {
     if (!bytes) return ''
@@ -145,7 +145,7 @@ const clientStrings = {
       failed.append(`${strings.error} `)
 
       const link = document.createElement('a')
-      link.href = GITHUB_RELEASES
+      link.href = RELEASES_URL
       link.rel = 'noopener'
       link.textContent = strings.errorLink
       failed.append(link)
