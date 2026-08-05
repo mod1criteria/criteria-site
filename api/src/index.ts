@@ -15,6 +15,13 @@ const CACHE_TTL_MS = 5 * 60 * 1000
 const db = new Firestore({ ignoreUndefinedProperties: true })
 const app = new Hono()
 
+/**
+ * Hono omits the charset, and clients that do not assume UTF-8 for JSON then
+ * decode Korean release notes as Latin-1. Stating it costs nothing.
+ */
+const JSON_UTF8 = { 'content-type': 'application/json; charset=utf-8' }
+const CACHED_JSON = { ...JSON_UTF8, 'cache-control': 'public, max-age=300' }
+
 type GhAsset = {
   name: string
   size: number
@@ -72,13 +79,13 @@ function toRelease(r: GhRelease) {
   }
 }
 
-app.get('/api/health', (c) => c.json({ ok: true, service: 'criteria-api' }))
+app.get('/api/health', (c) => c.json({ ok: true, service: 'criteria-api' }, 200, JSON_UTF8))
 
 app.get('/api/releases/latest', async (c) => {
   const release = await cached('latest', () =>
     gh<GhRelease>(`/repos/${RELEASES_REPO}/releases/latest`),
   )
-  return c.json(toRelease(release), 200, { 'cache-control': 'public, max-age=300' })
+  return c.json(toRelease(release), 200, CACHED_JSON)
 })
 
 app.get('/api/releases', async (c) => {
@@ -86,7 +93,7 @@ app.get('/api/releases', async (c) => {
     gh<GhRelease[]>(`/repos/${RELEASES_REPO}/releases?per_page=20`),
   )
   const published = releases.filter((r) => !r.draft).map(toRelease)
-  return c.json(published, 200, { 'cache-control': 'public, max-age=300' })
+  return c.json(published, 200, CACHED_JSON)
 })
 
 app.post('/api/downloads', async (c) => {
@@ -112,7 +119,7 @@ app.post('/api/downloads', async (c) => {
     }),
   ])
 
-  return c.json({ ok: true })
+  return c.json({ ok: true }, 200, JSON_UTF8)
 })
 
 app.get('/api/downloads/stats', async (c) => {
@@ -120,21 +127,25 @@ app.get('/api/downloads/stats', async (c) => {
     db.doc('stats/downloads').get(),
     db.collection('stats/downloads/versions').orderBy('count', 'desc').limit(20).get(),
   ])
-  return c.json({
-    total: (totals.data()?.total as number | undefined) ?? 0,
-    versions: versions.docs.map((d) => ({
-      version: d.data().version as string,
-      count: d.data().count as number,
-    })),
-  })
+  return c.json(
+    {
+      total: (totals.data()?.total as number | undefined) ?? 0,
+      versions: versions.docs.map((d) => ({
+        version: d.data().version as string,
+        count: d.data().count as number,
+      })),
+    },
+    200,
+    JSON_UTF8,
+  )
 })
 
 app.onError((err, c) => {
   console.error(err)
-  return c.json({ error: 'internal_error' }, 500)
+  return c.json({ error: 'internal_error' }, 500, JSON_UTF8)
 })
 
-app.notFound((c) => c.json({ error: 'not_found' }, 404))
+app.notFound((c) => c.json({ error: 'not_found' }, 404, JSON_UTF8))
 
 serve({ fetch: app.fetch, port: PORT, hostname: '0.0.0.0' }, (info) => {
   console.log(`criteria-api listening on :${info.port} (releases: ${RELEASES_REPO})`)

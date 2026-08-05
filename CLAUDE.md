@@ -21,7 +21,8 @@
 - [x] 다국어 지원 — 한국어(기본)·영어·일본어·중국어(간체)
 - [x] 제품 레포 생성 — [Neuron](https://github.com/mod1criteria/Neuron) (private) + [Neuron-Release](https://github.com/mod1criteria/Neuron-Release) (public)
 - [x] `RELEASES_REPO` 를 `mod1criteria/Neuron-Release` 로 변경
-- [ ] Neuron 첫 릴리스 발행 후 다운로드 버튼 실동작 확인 ← **다음 할 일**
+- [x] Neuron `v0.1.0` 릴리스 → 다운로드 버튼 실동작 확인 (200, 2.4 MB)
+- [ ] 커스텀 도메인 연결 ← **다음 할 일**
 - [ ] 제품 레포에 `release.yml` 추가 (태그 → 인스톨러 빌드 → Release 발행)
 - [ ] 커스텀 도메인 연결
 
@@ -137,6 +138,12 @@ gh auth login
 
   정책을 바꾸지 않겠다면 `gcloud.cmd` 를 쓰고, 스크립트는
   `powershell -ExecutionPolicy Bypass -File .\infra\setup.ps1` 로 실행한다.
+- **새 릴리스는 최대 5분 뒤에 사이트에 나타난다.** API 가 GitHub Releases 를 5분
+  캐시하기 때문이다. 릴리스를 막 발행한 직후 다운로드 버튼이 GitHub 릴리스 페이지로
+  가더라도 고장이 아니다. 실패는 캐시하지 않으므로 조금 기다리면 스스로 붙는다.
+- **API 응답은 `charset=utf-8` 을 명시한다.** Hono 기본값은 charset 이 없어서, UTF-8 을
+  가정하지 않는 클라이언트(예: Windows PowerShell 5.1)가 한글 릴리스 노트를 깨뜨린다.
+  브라우저는 영향 없다.
 - **워크플로에 경로 필터가 걸려 있다.** `web/**` 만 고치면 API는 재배포되지 않는다.
   워크플로 파일 자체를 고쳤을 때도 해당 워크플로가 돈다.
 - **저장소 최초 push에서는 워크플로가 안 돈다.** 비교할 이전 커밋이 없어 GitHub이
