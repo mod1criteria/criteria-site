@@ -1,5 +1,5 @@
 ---
-import HomePage from '../../components/HomePage.astro'
+import ProductListPage from '../../components/ProductListPage.astro'
 import { languages, defaultLang, type Lang } from '../../i18n/ui'
 
 // The default locale is served from `/`, so only the prefixed ones are built here.
@@ -12,4 +12,4 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang
 ---
 
-<HomePage lang={lang} />
+<ProductListPage lang={lang} />

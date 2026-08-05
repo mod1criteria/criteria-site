@@ -5,12 +5,17 @@ on:
     branches: [main]
     paths:
       - 'web/**'
+      # The site builds its routes from the product registry. api.yml watches
+      # the same file — both must run, or the site and the API disagree about
+      # which products exist.
+      - 'products.json'
       - 'firebase.json'
       - '.firebaserc'
       - '.github/workflows/web.yml'
   pull_request:
     paths:
       - 'web/**'
+      - 'products.json'
       - 'firebase.json'
   workflow_dispatch:
 

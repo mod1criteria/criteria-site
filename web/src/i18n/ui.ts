@@ -6,7 +6,12 @@ export const languages = {
 } as const
 
 export type Lang = keyof typeof languages
-export type PageKey = 'index' | 'releases'
+
+/**
+ * `landing` lists the products; `product` and `releases` are scoped to one and
+ * therefore need a slug in `localizedPath`.
+ */
+export type PageKey = 'landing' | 'product' | 'releases'
 
 export const defaultLang: Lang = 'ko'
 
@@ -18,15 +23,26 @@ export const dateLocale: Record<Lang, string> = {
   zh: 'zh-CN',
 }
 
+/**
+ * Product names are interpolated with `{product}` rather than written into each
+ * string, so adding a product does not mean writing four more translations of
+ * the same sentence. Product taglines are not here at all — they live with the
+ * product in `products.json`.
+ */
 export const ui = {
   ko: {
-    'meta.home.title': 'Neuron — 다운로드',
-    'meta.home.description': 'Neuron 다운로드 및 릴리스 정보',
-    'meta.releases.title': 'Neuron — 릴리스',
-    'meta.releases.description': 'Neuron 버전별 변경 내용과 다운로드',
+    'meta.landing.title': 'criteria — 제품',
+    'meta.landing.description': 'criteria에서 배포하는 프로그램 목록',
+    'meta.product.title': '{product} — 다운로드',
+    'meta.product.description': '{product} 다운로드 및 릴리스 정보',
+    'meta.releases.title': '{product} — 릴리스',
+    'meta.releases.description': '{product} 버전별 변경 내용과 다운로드',
+    'nav.products': '제품',
     'nav.releases': '릴리스',
-    'hero.tagline':
-      '마크다운 노트를 링크로 잇고, 그 관계를 그래프로 봅니다. 파일은 그대로 내 폴더에 남습니다.',
+    'landing.title': '제품',
+    'landing.subtitle': 'criteria에서 만드는 프로그램입니다.',
+    'landing.viewProduct': '자세히 보기',
+    'landing.empty': '아직 공개된 제품이 없습니다.',
     'hero.download': '최신 버전 다운로드',
     'hero.allReleases': '모든 릴리스',
     'card.install.title': '간편한 설치',
@@ -49,13 +65,18 @@ export const ui = {
     'lang.label': '언어',
   },
   en: {
-    'meta.home.title': 'Neuron — Download',
-    'meta.home.description': 'Download Neuron and browse its release history',
-    'meta.releases.title': 'Neuron — Releases',
-    'meta.releases.description': 'Changelog and downloads for every Neuron version',
+    'meta.landing.title': 'criteria — Products',
+    'meta.landing.description': 'Programs distributed by criteria',
+    'meta.product.title': '{product} — Download',
+    'meta.product.description': 'Download {product} and browse its release history',
+    'meta.releases.title': '{product} — Releases',
+    'meta.releases.description': 'Changelog and downloads for every {product} version',
+    'nav.products': 'Products',
     'nav.releases': 'Releases',
-    'hero.tagline':
-      'Link your markdown notes and see how they connect. The files stay in your own folder.',
+    'landing.title': 'Products',
+    'landing.subtitle': 'Programs built at criteria.',
+    'landing.viewProduct': 'View',
+    'landing.empty': 'No products published yet.',
     'hero.download': 'Download latest',
     'hero.allReleases': 'All releases',
     'card.install.title': 'Simple install',
@@ -78,13 +99,18 @@ export const ui = {
     'lang.label': 'Language',
   },
   ja: {
-    'meta.home.title': 'Neuron — ダウンロード',
-    'meta.home.description': 'Neuron のダウンロードとリリース情報',
-    'meta.releases.title': 'Neuron — リリース',
-    'meta.releases.description': 'Neuron の各バージョンの変更内容とダウンロード',
+    'meta.landing.title': 'criteria — 製品',
+    'meta.landing.description': 'criteria が配布するプログラム一覧',
+    'meta.product.title': '{product} — ダウンロード',
+    'meta.product.description': '{product} のダウンロードとリリース情報',
+    'meta.releases.title': '{product} — リリース',
+    'meta.releases.description': '{product} の各バージョンの変更内容とダウンロード',
+    'nav.products': '製品',
     'nav.releases': 'リリース',
-    'hero.tagline':
-      'マークダウンのノートをリンクでつなぎ、そのつながりをグラフで見ます。ファイルは自分のフォルダーにそのまま残ります。',
+    'landing.title': '製品',
+    'landing.subtitle': 'criteria が作るプログラムです。',
+    'landing.viewProduct': '詳しく見る',
+    'landing.empty': 'まだ公開された製品はありません。',
     'hero.download': '最新版をダウンロード',
     'hero.allReleases': 'すべてのリリース',
     'card.install.title': '簡単インストール',
@@ -108,12 +134,18 @@ export const ui = {
     'lang.label': '言語',
   },
   zh: {
-    'meta.home.title': 'Neuron — 下载',
-    'meta.home.description': '下载 Neuron 并查看版本发布信息',
-    'meta.releases.title': 'Neuron — 版本',
-    'meta.releases.description': 'Neuron 各版本的更新内容与下载',
+    'meta.landing.title': 'criteria — 产品',
+    'meta.landing.description': 'criteria 发布的程序列表',
+    'meta.product.title': '{product} — 下载',
+    'meta.product.description': '下载 {product} 并查看版本发布信息',
+    'meta.releases.title': '{product} — 版本',
+    'meta.releases.description': '{product} 各版本的更新内容与下载',
+    'nav.products': '产品',
     'nav.releases': '版本',
-    'hero.tagline': '用链接串起 Markdown 笔记，并以图谱查看它们的关系。文件始终留在你自己的文件夹里。',
+    'landing.title': '产品',
+    'landing.subtitle': 'criteria 开发的程序。',
+    'landing.viewProduct': '查看详情',
+    'landing.empty': '尚未发布任何产品。',
     'hero.download': '下载最新版本',
     'hero.allReleases': '全部版本',
     'card.install.title': '安装简单',
@@ -139,8 +171,10 @@ export const ui = {
 export type TranslationKey = keyof (typeof ui)[typeof defaultLang]
 
 export function useTranslations(lang: Lang) {
-  return function t(key: TranslationKey): string {
-    return ui[lang][key] ?? ui[defaultLang][key]
+  return function t(key: TranslationKey, params?: Record<string, string>): string {
+    const raw: string = ui[lang][key] ?? ui[defaultLang][key]
+    if (!params) return raw
+    return raw.replace(/\{(\w+)\}/g, (match, name: string) => params[name] ?? match)
   }
 }
 
@@ -149,11 +183,18 @@ export function isLang(value: string | undefined): value is Lang {
 }
 
 /**
- * Default locale has no prefix (`/`, `/releases`); the others are nested
- * under their code (`/en`, `/en/releases`).
+ * Default locale has no prefix (`/`, `/apps/neuron`); the others are nested
+ * under their code (`/en`, `/en/apps/neuron`).
+ *
+ * Products sit under `apps/` rather than at the root because a top-level
+ * `/[product]` would occupy the same depth as `/[lang]` and the two could not
+ * be told apart.
  */
-export function localizedPath(lang: Lang, page: PageKey): string {
-  const suffix = page === 'index' ? '' : '/releases'
-  if (lang === defaultLang) return suffix === '' ? '/' : suffix
-  return `/${lang}${suffix}`
+export function localizedPath(lang: Lang, page: 'landing'): string
+export function localizedPath(lang: Lang, page: 'product' | 'releases', product: string): string
+export function localizedPath(lang: Lang, page: PageKey, product?: string): string {
+  const prefix = lang === defaultLang ? '' : `/${lang}`
+  if (page === 'landing') return prefix === '' ? '/' : prefix
+  const suffix = page === 'releases' ? '/releases' : ''
+  return `${prefix}/apps/${product}${suffix}`
 }

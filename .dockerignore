@@ -1,0 +1,14 @@
+# The API image builds from the repository root so it can copy products.json,
+# which means everything else in the repository is context that has to be
+# excluded here rather than in api/.dockerignore.
+.git
+.github
+infra
+web
+node_modules
+**/node_modules
+dist
+**/dist
+*.log
+.env
+.env.*

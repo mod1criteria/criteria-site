@@ -22,8 +22,11 @@
 - [x] 제품 레포 생성 — [Neuron](https://github.com/mod1criteria/Neuron) (private) + [Neuron-Release](https://github.com/mod1criteria/Neuron-Release) (public)
 - [x] `RELEASES_REPO` 를 `mod1criteria/Neuron-Release` 로 변경
 - [x] Neuron `v0.1.0` 릴리스 → 다운로드 버튼 실동작 확인 (200, 2.4 MB)
-- [ ] 커스텀 도메인 연결 ← **다음 할 일**
-- [ ] 제품 레포에 `release.yml` 추가 (태그 → 인스톨러 빌드 → Release 발행)
+- [x] 제품 레포에 `release.yml` 추가 (태그 → 인스톨러 빌드 → Release 발행)
+- [x] **다제품 전환** — `products.json` 레지스트리, `/apps/<slug>` 라우트,
+      `/api/releases/:product`, 제품별 다운로드 통계
+- [x] `infra/new-product.ps1` — 새 제품 배선 스크립트
+- [ ] 배포 후 실동작 확인 (아래 "검증하지 못한 것" 참고) ← **다음 할 일**
 - [ ] 커스텀 도메인 연결
 
 ## 생성된 리소스 값
@@ -45,7 +48,7 @@
 | 확인 대상 | 결과 |
 | --- | --- |
 | https://criteria-site-prod.web.app/ | 200, Astro 페이지 정상 |
-| `/releases` | 200 (`build.format: 'file'` + `cleanUrls` 조합 정상) |
+| `/releases` | 200 (`build.format: 'file'` + `cleanUrls` 조합 정상) — 지금은 `/apps/neuron/releases` 로 301 |
 | `/api/health` (Hosting → Cloud Run rewrite) | 200 `{"ok":true,...}` |
 | `/api/downloads/stats` (Firestore 조회) | 200 `{"total":0,"versions":[]}` |
 | Cloud Run 직접 URL | `https://criteria-api-letqb67uzq-du.a.run.app` |
@@ -54,27 +57,81 @@
 자기모순이라 도쿄로 옮겨야 할지 우려했으나, 서울 그대로 Hosting에서 Cloud Run까지
 도달하는 것을 확인했다. 리전을 옮길 이유가 없다.
 
+다제품 전환은 2026-08-05 로컬에서 아래까지 확인했다.
+
+| 확인 대상 | 결과 |
+| --- | --- |
+| `astro build` | 12페이지 (`/`, `/apps/neuron`, `/apps/neuron/releases`, 언어별 3벌) |
+| `/api/releases/neuron/latest` | 200 `v0.1.0` |
+| `/api/releases/nope/latest` | 404 — 허용목록 동작 |
+| `/api/releases/latest` (레거시) | 200 — 기본 제품으로 위임 |
+| `new-product.ps1` 의 레지스트리 삽입 | 따옴표·백슬래시·한글 왕복 일치, BOM 없음 |
+
+## 검증하지 못한 것
+
+정직하게 남긴다. 배포 전에 여기부터 확인할 것.
+
+- **도커 이미지 빌드.** 이 PC에 도커가 없어 루트 컨텍스트 빌드를 실제로 돌려보지
+  못했다. CI가 첫 검증이다. 실패한다면 `.dockerignore` 가 필요한 파일을 지웠거나
+  `COPY` 경로에 `api/` 접두사가 빠진 경우다.
+- **`new-product.ps1` 의 `gh repo create` 경로.** 레포를 실제로 만들지 않았으므로
+  JSON 삽입 부분만 검증됐다.
+- **배포 후 실동작.** 리다이렉트·다운로드 버튼·제품별 통계는 아직 프로덕션에서 확인
+  전이다.
+
 ## 레포 구성
 
+제품 하나마다 레포가 두 개다. 아래는 Neuron 기준이고, 제품이 늘면 같은 모양이 옆에
+하나 더 생긴다.
+
 ```
-mod1criteria/Neuron          (private)  제품 소스. 여기서 빌드
-        │ v* 태그 push → Actions
+mod1criteria/<Name>          (private)  제품 소스. 여기서 빌드
+        │ v* 태그 push → Actions (RELEASE_REPO_TOKEN 으로 다른 레포에 발행)
         ▼
-mod1criteria/Neuron-Release  (public)   인스톨러만 Release로 발행
+mod1criteria/<Name>-Release  (public)   인스톨러만 Release로 발행
         ▲
         │ Releases API 조회 (Cloud Run이 5분 캐시로 프록시)
 mod1criteria/criteria-site   (public)   이 레포 — 홈페이지
 ```
 
-이 사이트는 `Neuron-Release` 의 공개 Release 만 읽는다. 비공개 소스 레포에는
-접근하지 않으므로 토큰이 필요 없다.
+이 사이트는 `*-Release` 의 공개 Release 만 읽는다. 비공개 소스 레포에는 접근하지
+않으므로 토큰이 필요 없다.
 
-외부 주소는 [web/src/config.ts](./web/src/config.ts) 한 곳에 모여 있다. 제품이 늘거나
-레포가 바뀌면 여기만 고친다.
+**제품 목록은 [products.json](./products.json) 한 곳에 있다.** 사이트와 API가 같은
+파일을 읽는다. 새 제품을 붙이는 일은 이 파일에 항목을 하나 더 넣는 것이 전부이고,
+그 작업은 [infra/new-product.ps1](./infra/new-product.ps1) 이 대신 한다.
+
+```powershell
+.\infra\new-product.ps1 -Name Ledger -Tagline "장부를 기록하고 월별로 봅니다."
+```
+
+레포 2개 생성 → 릴리스 워크플로 생성 → `products.json` 항목 추가 → PAT 발급 안내까지
+해 준다. 제품 소스 자체(Tauri·WPF 뼈대)는 만들지 않는다 — 스택마다 다르고 전용 도구가
+이미 있다. 이 스크립트가 담당하는 것은 배포 배선뿐이다.
 
 ## 설계 결정과 이유
 
 코드만 봐서는 알 수 없는 판단들이다. 뒤집기 전에 이유를 먼저 확인할 것.
+
+**제품 목록은 `products.json` 하나뿐이다. 사이트와 API가 같은 파일을 읽는다.**
+양쪽에 목록을 복제하면 반드시 어긋나고, 어긋나면 **사이트는 제품을 보여주는데 API는
+404를 내는** 형태로 깨진다. 화면상 원인이 드러나지 않는 종류의 고장이다.
+
+이 결정의 대가가 두 가지 있다.
+- **API 도커 빌드 컨텍스트가 `./api` 가 아니라 레포 루트다.** 루트의 `products.json` 을
+  이미지에 넣어야 하기 때문이다. 그래서 `docker build -f api/Dockerfile … .` 이고,
+  `.dockerignore` 도 루트에 있다. `api/.dockerignore` 는 더 이상 읽히지 않으므로 지웠다.
+- **`products.json` 을 고치면 `web`·`api` 두 워크플로가 모두 돌아야 한다.** 양쪽
+  `paths` 필터에 이 파일이 들어 있는 이유다. 한쪽만 돌면 위에 적은 그 어긋남이 난다.
+
+**제품은 `/apps/<slug>` 아래에 둔다. 최상위 `/<slug>` 가 아니다.**
+언어 프리픽스가 `/en` 처럼 최상위에 있어서, 제품도 최상위에 두면 `/[lang]` 과
+`/[product]` 가 같은 깊이에서 구분되지 않는다. `apps/` 한 세그먼트가 그 모호함을
+통째로 없앤다.
+
+**`:product` 는 레지스트리 허용목록으로 막는다.**
+이 값은 GitHub API URL에 그대로 들어간다. 검증이 없으면 이 서비스가 임의 레포를
+프록시해 주는 오픈 프록시가 된다. 모르는 slug는 GitHub에 묻기 전에 404다.
 
 **설치 파일은 GCS가 아니라 GitHub Releases에 둔다.**
 GCS는 다운로드 전송량이 그대로 과금된다. 50MB 인스톨러 × 월 1만 다운로드 = 500GB egress.
@@ -165,5 +222,23 @@ gh auth login
   `allUsers` 에게 공개되지 않은 상태라 정상적인 결과다. `setup.ps1 -AllowPublicInvoke`
   를 한 번 돌린 뒤 워크플로를 재실행하면 녹색이 된다. IAM 바인딩은 서비스에 남으므로
   이후 배포에서는 다시 할 필요가 없다.
-- **설치 파일은 이 레포에서 릴리스되지 않는다.** `RELEASES_REPO` 가 가리키는 제품
-  레포에서 나온다. 현재는 임시로 이 레포를 가리키고 있다.
+- **설치 파일은 이 레포에서 릴리스되지 않는다.** `products.json` 의 `releasesRepo` 가
+  가리키는 제품별 릴리스 레포에서 나온다.
+- **`products.json` 은 BOM 없이 저장한다.** Node의 `JSON.parse` 는 BOM을 그대로 던지고,
+  API는 이 파일을 읽어 기동한다. BOM이 붙으면 Cloud Run이 부팅에 실패한다. PowerShell
+  5.1의 `Set-Content -Encoding utf8` 은 BOM을 붙이므로 쓰지 말 것 —
+  `new-product.ps1` 은 `UTF8Encoding($false)` 로 직접 쓴다. (`.ps1` 은 반대로 BOM이
+  **있어야** 한다. 두 규칙이 반대라 헷갈리기 쉽다.)
+- **Cloud Run에 `RELEASES_REPO` 환경변수가 남아 있다.** 워크플로에서 뺐지만
+  `gcloud run deploy` 는 지정하지 않은 환경변수를 이전 리비전에서 물려받는다. 코드가
+  더 이상 읽지 않으므로 무해하다. 눈에 거슬리면 한 번만 지우면 된다.
+
+  ```powershell
+  gcloud run services update criteria-api --region=asia-northeast3 --remove-env-vars=RELEASES_REPO
+  ```
+- **레거시 `/api/releases`·`/api/releases/latest` 는 기본 제품(목록 첫 항목)을 답한다.**
+  배포 직후 엣지에 남은 옛 HTML이 이 경로를 때리기 때문에 남겨 뒀다. 한 번의 릴리스
+  사이클이 지나면 지워도 된다. 이 경로 때문에 slug `latest` 는 쓸 수 없다 —
+  `new-product.ps1` 이 거부한다.
+- **`/releases` 계열 옛 주소는 `firebase.json` 의 `redirects` 로 살려 뒀다.** 공개된
+  주소였기 때문이다. 새로 추가하는 제품은 여기에 항목을 넣지 않는다.

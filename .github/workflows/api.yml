@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - 'api/**'
+      # The service reads the product registry, so a registry change has to
+      # redeploy it. web.yml watches the same file — both must run, or the site
+      # and the API disagree about which products exist.
+      - 'products.json'
       - '.github/workflows/api.yml'
   workflow_dispatch:
 
@@ -21,9 +25,6 @@ env:
   REGION: asia-northeast3
   AR_REPO: containers
   SERVICE: criteria-api
-  # Public repository the installers are published to. The product source
-  # itself lives in a private repository and is not read from here.
-  RELEASES_REPO: mod1criteria/Neuron-Release
 
 jobs:
   deploy:
@@ -48,7 +49,9 @@ jobs:
         id: image
         run: |
           IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${SERVICE}:${GITHUB_SHA}"
-          docker build -t "$IMAGE" ./api
+          # Context is the repository root, not ./api — the image needs
+          # products.json, which lives at the root.
+          docker build -f api/Dockerfile -t "$IMAGE" .
           docker push "$IMAGE"
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
 
@@ -66,8 +69,6 @@ jobs:
             --cpu=1
             --port=8080
             --timeout=60s
-          env_vars: |
-            RELEASES_REPO=${{ env.RELEASES_REPO }}
 
       - name: Smoke test
         run: |

@@ -1,0 +1,20 @@
+---
+import ReleasesPage from '../../../../components/ReleasesPage.astro'
+import { products, type Product } from '../../../../config'
+import { languages, defaultLang, type Lang } from '../../../../i18n/ui'
+
+export function getStaticPaths() {
+  const locales = (Object.keys(languages) as Lang[]).filter((lang) => lang !== defaultLang)
+  return locales.flatMap((lang) =>
+    products.map((product) => ({
+      params: { lang, product: product.slug },
+      props: { product },
+    })),
+  )
+}
+
+const lang = Astro.params.lang as Lang
+const { product } = Astro.props as { product: Product }
+---
+
+<ReleasesPage lang={lang} product={product} />

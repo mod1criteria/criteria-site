@@ -13,6 +13,9 @@ dist/
 firebase-debug.log
 *-debug.log
 
+# new-product.ps1 이 생성한 워크플로 — 제품 레포로 옮겨갈 파일이라 여기 남기지 않는다
+infra/out/
+
 # misc
 *.log
 .DS_Store
