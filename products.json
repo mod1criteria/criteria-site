@@ -1,0 +1,27 @@
+{
+  "$comment": [
+    "Products distributed from this site — the single source of truth.",
+    "Both the Astro site (web/src/config.ts) and the API (api/src/index.ts) read",
+    "THIS file. Keeping two lists would drift, and a drifted list breaks in the",
+    "worst way: the site renders a product whose releases the API refuses to serve.",
+    "",
+    "`slug` is the URL segment (/apps/<slug>) and the Firestore document id, so it",
+    "must stay stable once a product ships. `releasesRepo` is public; the source",
+    "repository is recorded for humans and is never read by the site."
+  ],
+  "products": [
+    {
+      "slug": "neuron",
+      "name": "Neuron",
+      "sourceRepo": "mod1criteria/Neuron",
+      "releasesRepo": "mod1criteria/Neuron-Release",
+      "installerPattern": "\\.(exe|msi)$",
+      "tagline": {
+        "ko": "마크다운 노트를 링크로 잇고, 그 관계를 그래프로 봅니다. 파일은 그대로 내 폴더에 남습니다.",
+        "en": "Link your markdown notes and see how they connect. The files stay in your own folder.",
+        "ja": "マークダウンのノートをリンクでつなぎ、そのつながりをグラフで見ます。ファイルは自分のフォルダーにそのまま残ります。",
+        "zh": "用链接串起 Markdown 笔记，并以图谱查看它们的关系。文件始终留在你自己的文件夹里。"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-import { RELEASES_URL } from '../config'
+import { releasesUrl, type Product } from '../config'
 import {
   languages,
   defaultLang,
@@ -15,11 +15,18 @@ interface Props {
   page: PageKey
   title: string
   description: string
+  /** Absent on the landing page, which belongs to no single product. */
+  product?: Product
 }
 
-const { lang, page, title, description } = Astro.props
+const { lang, page, title, description, product } = Astro.props
 const t = useTranslations(lang)
 const locales = Object.keys(languages) as Lang[]
+
+// One helper for canonical, hreflang and the language switcher, so a route
+// change only has to be made in `localizedPath`.
+const pathFor = (l: Lang): string =>
+  page === 'landing' || !product ? localizedPath(l, 'landing') : localizedPath(l, page, product.slug)
 ---
 
 <!doctype html>
@@ -33,26 +40,33 @@ const locales = Object.keys(languages) as Lang[]
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={new URL(localizedPath(lang, page), Astro.site)} />
+    <link rel="canonical" href={new URL(pathFor(lang), Astro.site)} />
     {
       locales.map((l) => (
-        <link rel="alternate" hreflang={l} href={new URL(localizedPath(l, page), Astro.site)} />
+        <link rel="alternate" hreflang={l} href={new URL(pathFor(l), Astro.site)} />
       ))
     }
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL(localizedPath(defaultLang, page), Astro.site)}
-    />
+    <link rel="alternate" hreflang="x-default" href={new URL(pathFor(defaultLang), Astro.site)} />
     <title>{title}</title>
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={localizedPath(lang, 'index')}>criteria</a>
+        <a class="brand" href={localizedPath(lang, 'landing')}>criteria</a>
         <nav class="nav">
-          <a href={localizedPath(lang, 'releases')}>{t('nav.releases')}</a>
-          <a href={RELEASES_URL} rel="noopener">GitHub</a>
+          <a href={localizedPath(lang, 'landing')}>{t('nav.products')}</a>
+          {
+            /* Releases and the GitHub link are per product, so they only make
+               sense once a product is in context. */
+            product && (
+              <>
+                <a href={localizedPath(lang, 'releases', product.slug)}>{t('nav.releases')}</a>
+                <a href={releasesUrl(product)} rel="noopener">
+                  GitHub
+                </a>
+              </>
+            )
+          }
           <span class="lang-switch" aria-label={t('lang.label')}>
             {
               locales.map((l) =>
@@ -61,7 +75,7 @@ const locales = Object.keys(languages) as Lang[]
                     {languages[l]}
                   </span>
                 ) : (
-                  <a href={localizedPath(l, page)} hreflang={l}>
+                  <a href={pathFor(l)} hreflang={l}>
                     {languages[l]}
                   </a>
                 ),

@@ -1,15 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { releasesUrl, type Product } from '../config'
 import { useTranslations, dateLocale, type Lang } from '../i18n/ui'
 
 interface Props {
   lang: Lang
+  product: Product
 }
 
-const { lang } = Astro.props
+const { lang, product } = Astro.props
 const t = useTranslations(lang)
 
+// The list is fetched at runtime, so the product it belongs to and the GitHub
+// fallback link have to travel to the browser alongside the copy.
 const clientStrings = {
+  slug: product.slug,
+  releasesUrl: releasesUrl(product),
   dateLocale: dateLocale[lang],
   empty: t('state.empty'),
   error: t('state.error'),
@@ -21,8 +27,9 @@ const clientStrings = {
 <Layout
   lang={lang}
   page="releases"
-  title={t('meta.releases.title')}
-  description={t('meta.releases.description')}
+  product={product}
+  title={t('meta.releases.title', { product: product.name })}
+  description={t('meta.releases.description', { product: product.name })}
 >
   <div class="wrap">
     <div class="page-head">
@@ -48,14 +55,14 @@ const clientStrings = {
     assets: Asset[]
   }
   type ClientStrings = {
+    slug: string
+    releasesUrl: string
     dateLocale: string
     empty: string
     error: string
     errorLink: string
     prerelease: string
   }
-
-  import { RELEASES_URL } from '../config'
 
   function formatBytes(bytes: number): string {
     if (!bytes) return ''
@@ -136,7 +143,7 @@ const clientStrings = {
     const strings = JSON.parse(container.dataset.i18n) as ClientStrings
 
     try {
-      const res = await fetch('/api/releases')
+      const res = await fetch(`/api/releases/${strings.slug}`)
       if (!res.ok) throw new Error(String(res.status))
       render(container, await res.json(), strings)
     } catch {
@@ -145,7 +152,7 @@ const clientStrings = {
       failed.append(`${strings.error} `)
 
       const link = document.createElement('a')
-      link.href = RELEASES_URL
+      link.href = strings.releasesUrl
       link.rel = 'noopener'
       link.textContent = strings.errorLink
       failed.append(link)

@@ -1,0 +1,15 @@
+---
+import ProductPage from '../../components/ProductPage.astro'
+import { products, type Product } from '../../config'
+import { defaultLang } from '../../i18n/ui'
+
+// Paths come from the registry, so a slug that is not a product is never built
+// and 404s at the edge rather than rendering an empty page.
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { product: product.slug }, props: { product } }))
+}
+
+const { product } = Astro.props as { product: Product }
+---
+
+<ProductPage lang={defaultLang} product={product} />

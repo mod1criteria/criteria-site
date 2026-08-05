@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { products } from '../config'
+import { useTranslations, localizedPath, type Lang } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const t = useTranslations(lang)
+---
+
+<Layout
+  lang={lang}
+  page="landing"
+  title={t('meta.landing.title')}
+  description={t('meta.landing.description')}
+>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>{t('landing.title')}</h1>
+      <p>{t('landing.subtitle')}</p>
+    </div>
+
+    {
+      products.length === 0 ? (
+        <p class="state">{t('landing.empty')}</p>
+      ) : (
+        <div class="features">
+          {products.map((product) => (
+            <a class="card product-card" href={localizedPath(lang, 'product', product.slug)}>
+              <h3>{product.name}</h3>
+              <p>{product.tagline[lang]}</p>
+              <span class="product-more">{t('landing.viewProduct')} →</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</Layout>

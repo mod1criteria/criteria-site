@@ -4,6 +4,12 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+      { "source": "/releases", "destination": "/apps/neuron/releases", "type": 301 },
+      { "source": "/en/releases", "destination": "/en/apps/neuron/releases", "type": 301 },
+      { "source": "/ja/releases", "destination": "/ja/apps/neuron/releases", "type": 301 },
+      { "source": "/zh/releases", "destination": "/zh/apps/neuron/releases", "type": 301 }
+    ],
     "rewrites": [
       {
         "source": "/api/**",
