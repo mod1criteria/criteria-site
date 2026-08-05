@@ -138,9 +138,21 @@ gh auth login
 
   정책을 바꾸지 않겠다면 `gcloud.cmd` 를 쓰고, 스크립트는
   `powershell -ExecutionPolicy Bypass -File .\infra\setup.ps1` 로 실행한다.
-- **새 릴리스는 최대 5분 뒤에 사이트에 나타난다.** API 가 GitHub Releases 를 5분
-  캐시하기 때문이다. 릴리스를 막 발행한 직후 다운로드 버튼이 GitHub 릴리스 페이지로
-  가더라도 고장이 아니다. 실패는 캐시하지 않으므로 조금 기다리면 스스로 붙는다.
+- **새 릴리스가 사이트에 뜨기까지 최대 10분 걸린다. 캐시가 두 겹이다.**
+  1. Cloud Run 이 GitHub Releases 응답을 5분간 메모리에 캐시한다.
+  2. `/api/releases*` 응답에 `cache-control: public, max-age=300` 이 붙어 있어
+     **Firebase Hosting 엣지에도 5분 캐시된다.**
+
+  릴리스 직후 다운로드 버튼이 GitHub 릴리스 페이지로 가더라도 고장이 아니다. 실패는
+  캐시하지 않으므로 기다리면 스스로 붙는다. 급하면 Cloud Run URL 을 직접 때려서
+  원본을 확인한다 — 엣지를 건너뛴다.
+
+  ```powershell
+  gcloud run services describe criteria-api --region=asia-northeast3 --format='value(status.url)'
+  ```
+
+  API 를 고쳤는데 사이트 응답이 그대로일 때도 같은 이유다. 코드를 다시 뒤지기 전에
+  원본부터 확인할 것.
 - **API 응답은 `charset=utf-8` 을 명시한다.** Hono 기본값은 charset 이 없어서, UTF-8 을
   가정하지 않는 클라이언트(예: Windows PowerShell 5.1)가 한글 릴리스 노트를 깨뜨린다.
   브라우저는 영향 없다.
