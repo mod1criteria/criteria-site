@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "packageName": "com.autobattler.dev",
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "publishedAt": "2026-12-03T14:35:32.812Z",
+  "apk": {
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.0.1/autobattler-v1.0.1.apk",
+    "sha256": "95bab1ca7703deb224ecd955b11d5f5cc4b6add8c6622c6e478c36a2a4845c22",
+    "size": 1417195
+  }
+}
