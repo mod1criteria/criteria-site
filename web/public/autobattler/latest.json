@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "publishedAt": "2026-12-03T14:35:32.812Z",
+  "versionCode": 3,
+  "versionName": "1.1.0",
+  "publishedAt": "2026-12-05T12:59:37.136Z",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.0.1/autobattler-v1.0.1.apk",
-    "sha256": "95bab1ca7703deb224ecd955b11d5f5cc4b6add8c6622c6e478c36a2a4845c22",
-    "size": 1417195
-  }
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.1.0/autobattler-v1.1.0.apk",
+    "sha256": "a549a86cba17ff021b665a8ea7c4550eb0e3aed1c8950633eb7f413a6aeee7ef",
+    "size": 1425387
+  },
+  "minSdk": 26,
+  "notes": "상점에서 유닛을 사고 배치해 자동 전투를 진행할 수 있습니다. 전투 결과가 나오면 다음 라운드로 이어집니다. 상점과 내 보드에서 유닛 상세 정보를 볼 수 있습니다."
 }
