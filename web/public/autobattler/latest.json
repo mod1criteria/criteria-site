@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 7,
-  "versionName": "1.5.0",
+  "versionCode": 8,
+  "versionName": "1.6.0",
   "minSdk": 26,
-  "notes": "같은 일반 유닛 3장을 모으면 황금 유닛으로 자동 합성됩니다. 손패와 보드, 유닛 정보에서 황금 표시와 강화된 능력치를 확인할 수 있습니다.",
-  "publishedAt": "2026-12-08T19:04:52.108Z",
+  "notes": "황금 유닛을 처음 배치하면 발견 보상이 생깁니다. 후보 중 하나를 0코인으로 손패에 받거나 나중에 고를 수 있어요.",
+  "publishedAt": "2026-12-08T20:13:37.4225957+00:00",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.5.0/autobattler-v1.5.0.apk",
-    "sha256": "7be722b568a1172651e32790de7c5152c667800b1da3c89d7330cf6f93b92bf7",
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.6.0/autobattler-v1.6.0.apk",
+    "sha256": "87b4be2ee43b75cdb0571a05cb1127e4cc5af643b484455ad02c6672afb07b5b",
     "size": 1429483
   }
 }
