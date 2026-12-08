@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 5,
-  "versionName": "1.3.0",
+  "versionCode": 6,
+  "versionName": "1.4.0",
   "minSdk": 26,
-  "notes": "상점을 무료로 얼리면 구매하지 않은 유닛이 다음 라운드에도 같은 자리에 남고, 비어 있거나 구매한 칸만 새로 채워져요.",
-  "publishedAt": "2026-12-08T17:34:17.121Z",
+  "notes": "영입 단계에서 손패나 보드의 유닛을 선택하고 판매하면 게임 코인 1개를 받습니다.",
+  "publishedAt": "2026-12-08T18:09:31.488Z",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.3.0/autobattler-v1.3.0.apk",
-    "sha256": "e0ba379c9c5c26d412d9366e31f81c61c5c783160e05c9ac01d40a269e149fe1",
-    "size": 1425387
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.4.0/autobattler-v1.4.0.apk",
+    "sha256": "f01dccaff321a2e13f7011c6d7fa37e50806b19c5a2eb27368402a37594d5445",
+    "size": 1429483
   }
 }
