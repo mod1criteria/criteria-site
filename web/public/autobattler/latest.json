@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 9,
-  "versionName": "1.7.0",
+  "versionCode": 10,
+  "versionName": "1.8.0",
   "minSdk": 26,
-  "notes": "앱을 열면 홈 화면이 먼저 나옵니다. 새 게임 시작을 누르면 1라운드 영입 화면으로 들어갑니다.",
-  "publishedAt": "2026-12-08T21:16:57.3824085+00:00",
+  "notes": "한 판이 끝나면 진행한 라운드, 승리 수, 남은 하트와 종료 이유를 확인할 수 있습니다. 결과 화면에서 바로 새 게임을 시작하거나 홈으로 돌아갈 수 있습니다.",
+  "publishedAt": "2026-12-08T21:50:28.1318517+00:00",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.7.0/autobattler-v1.7.0.apk",
-    "sha256": "cbb949fd6b7947ebcaeebadc1d0ad5013b5b126ab9c1bd005fdfe5d42f501d37",
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.8.0/autobattler-v1.8.0.apk",
+    "sha256": "b05a1516ad25d99cc3e6dd3edb3b58b8413664044ba8363f3c03d08529926377",
     "size": 1433579
   }
 }
