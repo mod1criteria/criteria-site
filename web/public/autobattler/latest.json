@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 12,
-  "versionName": "1.10.0",
+  "versionCode": 13,
+  "versionName": "1.11.0",
   "minSdk": 26,
-  "notes": "홈의 유닛 도감에서 등급별 유닛과 능력치를 확인할 수 있습니다. 상점에서 영입할 수 있는 유닛과 소환으로만 등장하는 유닛을 따로 표시합니다.",
-  "publishedAt": "2026-12-08T22:43:45.4635810+00:00",
+  "notes": "새 게임에서 인간, 엘프, 드워프, 오크 중 3종족을 골라 중립 유닛과 함께 영입 덱을 구성할 수 있습니다. 기존 기본 덱 시작도 가능합니다.",
+  "publishedAt": "2026-12-08T23:03:40.3188384+00:00",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.10.0/autobattler-v1.10.0.apk",
-    "sha256": "080216e1244c59ba0c408dd147c4b33aebb1c28a14185e63587da916f42b09b9",
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.11.0/autobattler-v1.11.0.apk",
+    "sha256": "d20241e62aa177671c250b538b4af7bd1dc27ae4afe588a7f437d266bbaf6b3c",
     "size": 1441771
   }
 }
