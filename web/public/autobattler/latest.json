@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 3,
-  "versionName": "1.1.0",
-  "publishedAt": "2026-12-05T12:59:37.136Z",
-  "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.1.0/autobattler-v1.1.0.apk",
-    "sha256": "a549a86cba17ff021b665a8ea7c4550eb0e3aed1c8950633eb7f413a6aeee7ef",
-    "size": 1425387
-  },
+  "versionCode": 4,
+  "versionName": "1.2.0",
   "minSdk": 26,
-  "notes": "상점에서 유닛을 사고 배치해 자동 전투를 진행할 수 있습니다. 전투 결과가 나오면 다음 라운드로 이어집니다. 상점과 내 보드에서 유닛 상세 정보를 볼 수 있습니다."
+  "notes": "라운드 사이 상점 등급을 올릴 수 있어요. 업그레이드를 쉬면 다음 라운드 비용이 줄고, 높은 등급의 유닛과 더 넓은 상점을 이용할 수 있어요.",
+  "publishedAt": "2026-12-08T16:16:15.405Z",
+  "apk": {
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.2.0/autobattler-v1.2.0.apk",
+    "sha256": "3491cb7de0c4f13498a0d3a4b37172c606d46608f6b2c486c2fbda5be5910968",
+    "size": 1425387
+  }
 }
