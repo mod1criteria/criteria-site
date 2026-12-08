@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 13,
-  "versionName": "1.11.0",
+  "versionCode": 14,
+  "versionName": "1.12.0",
   "minSdk": 26,
-  "notes": "새 게임에서 인간, 엘프, 드워프, 오크 중 3종족을 골라 중립 유닛과 함께 영입 덱을 구성할 수 있습니다. 기존 기본 덱 시작도 가능합니다.",
-  "publishedAt": "2026-12-08T23:03:40.3188384+00:00",
+  "notes": "덱 만들기에서 견습 기사와 멧돼지 기수의 기본 카드와 대체 버전을 비교해 하나씩 장착할 수 있습니다. 고른 버전이 실제 영입과 전투에 반영됩니다.",
+  "publishedAt": "2026-12-08T23:51:06.4293844+00:00",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.11.0/autobattler-v1.11.0.apk",
-    "sha256": "d20241e62aa177671c250b538b4af7bd1dc27ae4afe588a7f437d266bbaf6b3c",
-    "size": 1441771
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.12.0/autobattler-v1.12.0.apk",
+    "sha256": "cccb631f4f23a739160c9a78a05838443c8824a5d3bb10ede6c91a53e15c8985",
+    "size": 1445867
   }
 }
