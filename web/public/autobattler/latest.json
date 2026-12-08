@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 8,
-  "versionName": "1.6.0",
+  "versionCode": 9,
+  "versionName": "1.7.0",
   "minSdk": 26,
-  "notes": "황금 유닛을 처음 배치하면 발견 보상이 생깁니다. 후보 중 하나를 0코인으로 손패에 받거나 나중에 고를 수 있어요.",
-  "publishedAt": "2026-12-08T20:13:37.4225957+00:00",
+  "notes": "앱을 열면 홈 화면이 먼저 나옵니다. 새 게임 시작을 누르면 1라운드 영입 화면으로 들어갑니다.",
+  "publishedAt": "2026-12-08T21:16:57.3824085+00:00",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.6.0/autobattler-v1.6.0.apk",
-    "sha256": "87b4be2ee43b75cdb0571a05cb1127e4cc5af643b484455ad02c6672afb07b5b",
-    "size": 1429483
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.7.0/autobattler-v1.7.0.apk",
+    "sha256": "cbb949fd6b7947ebcaeebadc1d0ad5013b5b126ab9c1bd005fdfe5d42f501d37",
+    "size": 1433579
   }
 }
