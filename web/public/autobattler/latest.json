@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 27,
-  "versionName": "1.25.0",
+  "versionCode": 28,
+  "versionName": "1.26.0",
   "minSdk": 26,
-  "notes": "새 커스텀 판은 1종족과 공용 중립 카드로 시작합니다. 기존 3종족 판은 이어할 수 없으며 저장 데이터와 프리셋은 자동으로 삭제하지 않습니다.",
-  "publishedAt": "2026-12-09T08:29:17.2419225+00:00",
+  "notes": "드워프·엘프·인간·오크 카드 총 120장. 각 종족은 등급별 5장으로 구성됩니다.",
+  "publishedAt": "2026-12-09T15:22:06.3439084+00:00",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.25.0/autobattler-v1.25.0.apk",
-    "sha256": "0cb2f1c0db7b22accc5fbd8580baaf966847866e660ba6a9240db27fec1b2290",
-    "size": 1486827
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.26.0/autobattler-v1.26.0.apk",
+    "sha256": "afb12dca0d0e24925128d5017b619826e767a053908e2042ccd3632f07543087",
+    "size": 1495019
   }
 }
