@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 16,
-  "versionName": "1.14.0",
+  "versionCode": 17,
+  "versionName": "1.15.0",
   "minSdk": 26,
-  "notes": "새 종족 덱으로 시작할 때 후보 두 명 중 영웅을 고를 수 있습니다. 시작 코인, 판매 보상, 상점 성장 등에 영웅 능력이 적용되며 기존 저장과 기본 덱은 그대로입니다.",
-  "publishedAt": "2026-12-09T02:44:43.5564290+00:00",
+  "notes": "새 종족 덱으로 시작해 상점을 3등급으로 올리면 유물 후보 두 개 중 하나를 무료로 고를 수 있습니다. 선택을 미루거나 앱을 닫아도 같은 후보가 유지됩니다.",
+  "publishedAt": "2026-12-09T02:57:34.1506275+00:00",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.14.0/autobattler-v1.14.0.apk",
-    "sha256": "fc9a13d601b89c812d6dcacf0e5edb70646cb77f480f3ed927ba8c9dd3f92cbe",
-    "size": 1449963
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.15.0/autobattler-v1.15.0.apk",
+    "sha256": "df322941f32383688a96b29ee5f55c7f2049b1e2e297af811bd519ee77e0e4a7",
+    "size": 1454059
   }
 }
