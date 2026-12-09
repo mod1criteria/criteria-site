@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "packageName": "com.autobattler.dev",
-  "versionCode": 24,
-  "versionName": "1.22.0",
+  "versionCode": 25,
+  "versionName": "1.23.0",
   "minSdk": 26,
-  "notes": "무료 영웅 서담을 추가했습니다. 영입 중 작전 교대로 라운드마다 한 번, 게임 코인 1개를 써서 선택한 상점 칸을 다시 뽑을 수 있습니다. 기존 영웅과 저장은 그대로입니다.",
-  "publishedAt": "2026-12-09T06:14:01.2331731+00:00",
+  "notes": "홈에서 새 훈련 목표를 확인하세요. 첫 승리 완주, 연습 컵 결승 진출과 우승을 모두 달성하면 수련의 등불 장식 배지를 받을 수 있습니다.",
+  "publishedAt": "2026-12-09T06:29:42.1628335+00:00",
   "apk": {
-    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.22.0/autobattler-v1.22.0.apk",
-    "sha256": "edc0e990a8c6e87cdddd53929e3e158e2fc26733847bdf7f83f6ad110fc050ab",
-    "size": 1478635
+    "url": "https://github.com/mod1criteria/criteria-site/releases/download/v1.23.0/autobattler-v1.23.0.apk",
+    "sha256": "74ee7910d5c96c6efa49f8065a03e86b29965a3adeff2907afedb067be73c06e",
+    "size": 1482731
   }
 }
